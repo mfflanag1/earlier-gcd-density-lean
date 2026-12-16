@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: Densities of integers avoiding congruences under a bound on earlier compatible gcds
+  description: For an ordered family of congruences, each row starts excluding integers at its modulus.
+    Suppose a single K bounds the number of distinct gcds greater than one that each modulus has
+    with earlier compatible rows. The surviving positive integers then have natural and logarithmic
+    densities, both equal to one minus the supremum of the periodic coverage fractions of finite
+    subfamilies.
+  authors:
+  - Maxwell Flanagan
+  responsible_maintainers:
+  - Maxwell Flanagan
+  license: MIT
+sources:
+- title: 'Erdős Problem 25: natural density under bounded earlier compatible gcd diversity'
+  authors:
+  - Maxwell Flanagan
+  type: paper
+  id: https://github.com/mfflanag1/bitsandpieces/blob/661e2e8d7907523e34cc82d6293f2f97163f1ffd/erdos-25-earlier-compatible-gcds/paper/erdos-25-earlier-gcds.pdf
+  location: Theorem 1
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: Erdős Problem 25
+  authors:
+  - Thomas F. Bloom
+  contributors:
+  - name: Paul Erdős
+    role: problem-proposer
+  id: https://www.erdosproblems.com/25
+  relationship: background
+  note: Source for the general logarithmic density question.
+- title: Bounded prime rank
+  id: https://erdosproblems.ai/wiki/research/erdos_25/bounded_prime_rank
+  relationship: background
+  note: The paper credits this approach for the first-hit assignment, second moment, rough tail
+    and contraction. Lean develops the finite arguments here.
+related_formalizations:
+- title: Earlier Lean development in erdos-25-earlier-compatible-gcds
+  id: https://github.com/mfflanag1/bitsandpieces/tree/661e2e8d7907523e34cc82d6293f2f97163f1ffd/erdos-25-earlier-compatible-gcds/lean-density
+  relationship: adapts
+  note: The ten modules port the Lean 4.32.2 proof. The two results in Solution.lean apply the original
+    complement theorems from Limit.lean and Logarithmic.lean.
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B05
+  - 11A07
+status:
+  scope: A sufficient condition for the density question in Erdős Problem 25. The comparison selects
+    both limits for the surviving set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: EarlierGCD.survivor_natural_density
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: EarlierGCD.survivor_log_density
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Anthropic Claude
+    - OpenAI Codex
+    tool_setup: The collection credits Anthropic Claude, OpenAI Codex and Google Gemini across projects.
+      The precise division of the original proof work is unrecorded. Claude Code typeset the source
+      paper, compared the statements and replayed the checks. Codex clarified the counting condition
+      and added a summable example.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Ported the Lean sources to the module system and Lean 4.37, prepared the standalone
+      statement and proof targets, assembled metadata and ran local builds and axiom checks.
+fidelity:
+  divergences: The paper describes the union using profinite Haar measure. Lean uses the supremum
+    over finite periods and leaves the identification with Haar measure outside the proof. The unrestricted
+    question and the paper’s examples are outside the comparison.
+review:
+  status: agent-reviewed
+  notes: The source includes a second check of the argument and finite test cases. These checks
+    are separate from the proof. No human specialist referee report is claimed.
