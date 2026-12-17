@@ -5,7 +5,8 @@ project:
     Suppose a single K bounds the number of distinct gcds greater than one that each modulus has
     with earlier compatible rows. The surviving positive integers then have natural and logarithmic
     densities, both equal to one minus the supremum of the periodic coverage fractions of finite
-    subfamilies.
+    subfamilies. This gives a partial sufficient condition for Erdős Problem 25, while the
+    unrestricted problem remains open.
   authors:
   - Maxwell Flanagan
   responsible_maintainers:
@@ -20,6 +21,15 @@ sources:
   location: Theorem 1
   relationship: formalizes
   license: CC-BY-4.0
+- title: Some of my favourite problems in number theory, combinatorics, and geometry
+  authors:
+  - Paul Erdős
+  id: https://doi.org/10.11606/resimeusp.v2i2.74798
+  type: paper
+  location: Resenhas IME-USP 2 (1995), no. 2, 165–186
+  relationship: background
+  note: Published journal article posing the activated congruence logarithmic-density problem,
+    indexed as [Er95] on erdosproblems.com/25 (exact page locator not verified here).
 - title: Erdős Problem 25
   authors:
   - Thomas F. Bloom
@@ -27,13 +37,63 @@ sources:
   - name: Paul Erdős
     role: problem-proposer
   id: https://www.erdosproblems.com/25
+  type: other
   relationship: background
-  note: Source for the general logarithmic density question.
+  note: Online problem catalogue entry for the general open logarithmic density question, noted as
+    the singleton-residue case of Problem 486.
+- title: On sequences of positive integers
+  authors:
+  - H. Davenport
+  - P. Erdős
+  id: https://doi.org/10.4064/aa-2-1-147-151
+  type: paper
+  location: Acta Arithmetica 2 (1936), no. 1, 147–151
+  relationship: background
+  note: Published journal article proving logarithmic density exists for every set of multiples
+    (the zero-residue case a_i = 0). Contextual background only.
+- title: On the density of certain sequences of integers
+  authors:
+  - A. S. Besicovitch
+  id: https://doi.org/10.1007/BF01448032
+  type: paper
+  location: Mathematische Annalen 110 (1935), no. 1, 336–341
+  relationship: background
+  note: Published journal article showing sets of multiples need not have natural density,
+    demonstrating why no natural-density sufficient condition can resolve all of Erdős Problem 25.
+    Contextual only.
+- title: Truncated Congruence Sieves and Erdős Problem 25
+  authors:
+  - Przemyslaw Chojecki
+  id: https://www.ulam.ai/research/erdos25.pdf
+  type: other
+  location: Theorems 3.1–3.2 (pp. 3–4)
+  relationship: background
+  note: Online research note (19 March 2026), not a journal publication. Proves natural density in
+    the summable case (not contained here) and the pairwise coprime case (K = 0 here).
+- title: Erdős Problem 25, working report (wave 7a)
+  id: https://erdosproblemaday.com/report/25
+  type: other
+  location: Theorem and Corollary (27 July 2026)
+  relationship: background
+  note: Online AI working report (Erdős Problem a Day), not a journal publication. Proves natural
+    density and an explicit finite-sum-of-infinite-products formula when pairwise gcds are bounded
+    by G. Existence is contained here with K ≤ G − 1, while the explicit formula is not reproduced.
 - title: Bounded prime rank
   id: https://erdosproblems.ai/wiki/research/erdos_25/bounded_prime_rank
+  type: other
+  location: Theorem and proof (updated 24 September 2026)
   relationship: background
-  note: The paper credits this approach for the first-hit assignment, second moment, rough tail
-    and contraction. Lean develops the finite arguments here.
+  note: Online wiki research page (Plasma AI), not a journal publication. Proves natural density
+    for bounded Ω(q_i) ≤ r (contained here with K ≤ 2^r − 1) and supplies the first-hit
+    second-moment, rough-tail and affine-contraction outline adapted in the source paper.
+- title: Density when a bounded number of primes divide each modulus exactly once
+  id: https://erdosproblems.ai/wiki/problems/integer_sequences/E0025/claims/2026_10_19_plasma_ai
+  type: other
+  location: Claim page (19 October 2026, updated 5 December 2026)
+  relationship: background
+  note: Online wiki claim page (Plasma AI), not a journal publication. Claims natural density for
+    bounded exponent-one prime count λ(q_i) ≤ r (including bounded ω). Logically independent of the
+    bounded-K hypothesis here.
 related_formalizations:
 - title: Earlier Lean development in erdos-25-earlier-compatible-gcds
   id: https://github.com/mfflanag1/bitsandpieces/tree/661e2e8d7907523e34cc82d6293f2f97163f1ffd/erdos-25-earlier-compatible-gcds/lean-density
@@ -88,6 +148,12 @@ automation:
     framework: OpenAI Codex
     tool_setup: Ported the Lean sources to the module system and Lean 4.37, prepared the standalone
       statement and proof targets, assembled metadata and ran local builds and axiom checks.
+  - method: agent
+    models:
+    - Google Gemini 4 Neon
+    tool_setup: Verified cited journal articles and online working reports and wiki pages for
+      Erdős Problem 25, expanded prior-work comparisons, limitations and editorial metadata in
+      README.md and formalization.yaml, and ran local build, diff and metadata validation checks.
 fidelity:
   divergences: The paper describes the union using profinite Haar measure. Lean uses the supremum
     over finite periods and leaves the identification with Haar measure outside the proof. The unrestricted
